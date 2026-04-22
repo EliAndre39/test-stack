@@ -1,0 +1,21 @@
+yams:
+  root: ../yams-robot-server
+  arms_config: ../yams-robot-server/configs/arms.yaml
+  skip_cams: false
+  reset_can: true
+  set_usb_latency: true
+  free_server_ports: true
+
+teleop:
+  align_duration_s: 1.0
+  strict_timing: false
+  lag_tolerance_ms: 2.0
+  output_dir: outputs/teleop
+
+rates:
+  leader_hz: 250.0
+  joint_read_hz: 100.0
+  camera_hz: 30.0
+  control_hz: 250.0
+  save_hz: 30.0
+  status_hz: 2.0

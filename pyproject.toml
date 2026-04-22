@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ethrc-rl-stack"
+version = "0.1.0"
+description = "ETHRC teleop, training, inference, and DAgger stack"
+readme = "README.md"
+requires-python = "==3.12.*"
+dependencies = [
+    "numpy",
+    "pyyaml>=6.0",
+    "torch==2.7.1",
+    "torchvision==0.22.1",
+    "yams-robot-server",
+]
+
+[project.scripts]
+ethrc-teleop = "ethrc_rl_stack.cli.teleop:main"
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+yams-robot-server = { path = "../yams-robot-server", editable = true }
+torch = [{ index = "pytorch-cu128", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }]
+torchvision = [{ index = "pytorch-cu128", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" }]
+
+[tool.uv]
+required-environments = [
+    "sys_platform == 'linux' and platform_machine == 'aarch64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ethrc_rl_stack"]
