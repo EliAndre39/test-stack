@@ -105,6 +105,29 @@ Or skip cameras during bring-up:
 uv run ethrc-teleop --config configs/teleop.yaml --skip-cams
 ```
 
+### 6. Run hardware frequency diagnostics
+
+`ethrc-rl-stack` now includes script wrappers in `scripts/` similar to
+`yams-robot-server/scripts`:
+
+```bash
+./scripts/diagnose.sh
+```
+
+Common overrides:
+
+```bash
+DURATION_S=60 CAMERA_HZ=30 LAG_TOL_MS=2.0 ./scripts/diagnose.sh
+SKIP_CAMS=1 DURATION_S=60 ./scripts/diagnose.sh
+STRICT=1 DURATION_S=30 ./scripts/diagnose.sh
+```
+
+RealSense-focused two-pass check (with cameras, then arms-only):
+
+```bash
+./scripts/diagnose_realsense.sh
+```
+
 ## What lives where
 
 `yams-robot-server`:

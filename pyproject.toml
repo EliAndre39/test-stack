@@ -18,6 +18,7 @@ dependencies = [
 
 [project.scripts]
 ethrc-teleop = "ethrc_rl_stack.cli.teleop:main"
+ethrc-diagnose = "ethrc_rl_stack.cli.diagnose:main"
 
 [[tool.uv.index]]
 name = "pytorch-cu128"

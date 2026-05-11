@@ -6,7 +6,7 @@ from typing import Callable, Generic, TypeVar
 
 from ethrc_rl_stack.loops.rate import LoopStats, Rate
 
-T = TypeVar("T")
+T = TypeVar("T") 
 
 
 class DeadlineMissError(RuntimeError):
